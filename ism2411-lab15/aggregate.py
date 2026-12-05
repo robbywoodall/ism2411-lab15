@@ -1,3 +1,19 @@
+# --- Reflection 1 ---
+# I think that overall, most people would be able to discern what each graph was trying to represent.
+# A few improvements could be adding additional information above bars on bar charts such as dollar amounts.
+# --- Reflection 2 ---
+# Q1: The South region generated $605,454.95 in total revenue, which was 28.61% above the average 
+# regional revenue of $470,758.98, making it the highest-performing region.
+# Q2: December generated the highest monthly revenue at $199,684.11, which was 26.48% above the 
+# average monthly revenue of $157,883.43.
+# Q3: The mean order value of $409.32 was 182.31% higher than the median order value of $144.99,
+# indicating a right-skewed distribution and making the median a better representation of a typical 
+# order.
+# --- Reflection 3 ---
+# The most difficult part of this lab was determining how to translate the data and charts into 
+# meaningful business findings. Creating the charts became easier as I worked through the assignment,
+# but choosing the appropriate chart type, formatting the labels, and calculating percentages for 
+# meaningful comparisons required more thought.
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
