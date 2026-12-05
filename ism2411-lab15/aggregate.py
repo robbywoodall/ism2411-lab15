@@ -47,7 +47,9 @@ print(f"Percentage above average: {percent_above:.2f}%")
 # December had the highest revenue at $199,684.11, which was 26.48% above the average monthly revenue.
 
 plt.figure(figsize=(8, 5))
-plt.hist(df["revenue"], bins=20, color="#34d399", edgecolor="black", alpha=0.8)
+sns.histplot(data=df, x="revenue", bins=20, color="#34d399", edgecolor="black", alpha=0.8, kde=True)
+# Replace histogram with a Seaborn histogram. The Seaborn histogram adds a smooth density curve
+# which makes it easier to see the right skew of the revenue data.
 plt.title("Order Size Distribution", fontsize=14, fontweight="bold")
 plt.xlabel("Revenue per Order ($)")
 plt.ylabel("Number of Orders")
@@ -62,3 +64,23 @@ print(f"Mean order size: ${mean_order:,.2f}")
 print(f"Median order size: ${median_order:,.2f}")
 # The distribution is right-skewed, so you should use the median to represent a typical order because
 # unusually large orders pull the mean upward.
+
+# Which product category generates the most revenue and where should management focus it's marketing efforts?
+# This bar chart is easy to read and easily pinpoints the product category with the highest revenue.
+product_revenue = (df.groupby("product_category")["revenue"]
+                   .sum()
+                   .sort_values(ascending=False)
+                   .reset_index())
+
+print(product_revenue)
+
+plt.figure(figsize=(10, 5))
+plt.bar(product_revenue["product_category"],
+         product_revenue["revenue"], color="#8b5cf6")
+plt.title("Total Revenue by Product Category",
+          fontsize=14, fontweight="bold")
+plt.xlabel("Product Category")
+plt.ylabel("Revenue $")
+plt.tight_layout()
+plt.savefig("charts/q4_custom.png", dpi=150)
+plt.show()
