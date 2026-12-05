@@ -7,6 +7,7 @@ cat_revenue = (df.groupby("region")["revenue"]
                 .sum()
                 .sort_values(ascending=False)
                 .reset_index())
+# --- Q1 - Total Revenue by Region ---
 print(cat_revenue)
 plt.figure(figsize=(10, 5))
 plt.bar(cat_revenue["region"], cat_revenue["revenue"], color="#fbbf24")
@@ -18,6 +19,8 @@ plt.tight_layout()
 plt.savefig("charts/q1_revenue_by_region.png", dpi=150)
 plt.show()
 # The South region generated the highest total revenue at $605,454.95.
+
+# --- Q2 - Monthly Revenue Trend ---
 
 df['month'] = df['order_date'].dt.month
 monthly = df.groupby("month")["revenue"].sum().reset_index()
@@ -46,6 +49,8 @@ print(f"Percentage above average: {percent_above:.2f}%")
 
 # December had the highest revenue at $199,684.11, which was 26.48% above the average monthly revenue.
 
+# --- Q3 - Order Size Distribution ---
+
 plt.figure(figsize=(8, 5))
 sns.histplot(data=df, x="revenue", bins=20, color="#34d399", edgecolor="black", alpha=0.8, kde=True)
 # Replace histogram with a Seaborn histogram. The Seaborn histogram adds a smooth density curve
@@ -64,6 +69,8 @@ print(f"Mean order size: ${mean_order:,.2f}")
 print(f"Median order size: ${median_order:,.2f}")
 # The distribution is right-skewed, so you should use the median to represent a typical order because
 # unusually large orders pull the mean upward.
+
+# --- Q4 - Total Revenue by Product ---
 
 # Which product category generates the most revenue and where should management focus it's marketing efforts?
 # This bar chart is easy to read and easily pinpoints the product category with the highest revenue.
@@ -84,3 +91,25 @@ plt.ylabel("Revenue $")
 plt.tight_layout()
 plt.savefig("charts/q4_custom.png", dpi=150)
 plt.show()
+
+region_summary = df.groupby("region").agg(
+    total_revenue=("revenue", "sum"),
+    order_count=("order_id", "count")
+).reset_index()
+
+region_summary["average_order_value"] = (
+    region_summary["total_revenue"] / region_summary["order_count"]
+)
+
+print(region_summary)
+
+most_orders = region_summary.loc[region_summary["order_count"].idxmax()]
+highest_average = region_summary.loc[region_summary["average_order_value"].idxmax()]
+
+print("Most orders:", most_orders["region"], most_orders["order_count"])
+print("Highest average order value:", highest_average["region"],
+      f"${highest_average['average_order_value']:,.2f}")
+# The South region had the most orders with 1465. The North region had the highest average order value
+# with $454.00. If the South region (or any region) had that kind of average, it could increase the 
+# companies overall sales.
+
